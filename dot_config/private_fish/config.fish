@@ -55,7 +55,3 @@ function update_zellij_session --on-event fish_prompt
         zellij action rename-pane "🌐 $ip" 2>/dev/null
     end
 end
-
-
-# Added by Antigravity CLI installer
-set -gx PATH "/home/sergio/.local/bin" $PATH
