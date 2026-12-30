@@ -8,7 +8,7 @@
 
 # Command line layout
 format = """
-$username$hostname$directory$git_branch$git_status$cmd_duration
+$username$hostname$directory$git_branch$git_status$cmd_duration$fill${custom.project_version}
 $character"""
 
 [character]
@@ -144,4 +144,40 @@ symbol = "ﯣ "
 format = "via [ Node.js $version](bold green) "
 detect_files = ["package.json", ".node-version"]
 detect_folders = ["node_modules"]
+
+[custom.project_version]
+command = '''
+if [ -f Cargo.toml ]; then
+  grep -m1 '^version' Cargo.toml | sed -E 's/.*"([^"]+)".*/\1/'
+elif [ -f version.txt ]; then
+  head -n1 version.txt | tr -d '[:space:]'
+elif [ -f pyproject.toml ]; then
+  grep -m1 -E '^version\s*=' pyproject.toml | sed -E 's/.*"([^"]+)".*/\1/'
+else
+  header=$(find . -maxdepth 5 -type f \
+    \( -name 'FIRMWARE_VERSION.h' -o -name 'FIRMWARE_VERSION.hpp' \) \
+    -not -path '*/.git/*' -not -path '*/node_modules/*' \
+    -not -path '*/target/*' -not -path '*/build/*' \
+    -print -quit 2>/dev/null)
+
+  if [ -n "$header" ]; then
+    ver=$(grep -m1 -E '#define[[:space:]]+FIRMWARE_VERSION[A-Z_]*[[:space:]]+"' "$header" \
+      | sed -E 's/.*"([^"]+)".*/\1/')
+
+    if [ -z "$ver" ]; then
+      major=$(awk '$1=="#define" && $2=="FIRMWARE_VERSION_MAJOR" {print $3; exit}' "$header")
+      minor=$(awk '$1=="#define" && $2=="FIRMWARE_VERSION_MINOR" {print $3; exit}' "$header")
+      patch=$(awk '$1=="#define" && $2=="FIRMWARE_VERSION_PATCH" {print $3; exit}' "$header")
+      [ -n "$major" ] && ver="$major.$minor.$patch"
+    fi
+
+    [ -n "$ver" ] && printf '%s\n' "$ver"
+  fi
+fi
+exit 0
+'''
+format = "[(󰏗 $output)]($style) "
+style = "bold green"
+shell = ["sh"]
+when = "true"
 
