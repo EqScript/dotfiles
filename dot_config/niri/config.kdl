@@ -274,7 +274,7 @@ layout {
 spawn-at-startup "swaync"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "/usr/libexec/hyprpolkitagent"
-spawn-at-startup "hypridle"
+// spawn-at-startup "hypridle"
 spawn-at-startup "sh" "-c" "swaybg -m fill -i /home/sergio/.config/wallpapers/os-x-tiger-aqua-5120x2880-24046.jpg"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -282,7 +282,7 @@ spawn-at-startup "sh" "-c" "swaybg -m fill -i /home/sergio/.config/wallpapers/os
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -385,8 +385,9 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-	Mod+Return hotkey-overlay-title="Open Terminal + Zellij" { spawn "kitty" "zellij"; }
-    Mod+D hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
+	Mod+Return hotkey-overlay-title="Open Terminal + herdr" { spawn "kitty" "herdr"; }
+    Mod+Shift+D hotkey-overlay-title="Run an Application: wofi" { spawn "wofi" "--show" "drun"; }
+    Mod+D hotkey-overlay-title="Run an Application: Noctalia Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.

@@ -2,6 +2,9 @@ abbr -a -- ya yazi
 abbr -a -- gst 'git status'
 abbr -a -- gp 'git push'
 abbr -a -- gsw 'git switch'
+abbr -a -- gsh 'git stash'
+abbr -a -- gshp 'git stash pop'
+abbr -a -- gshd 'git stash drop'
 abbr -a -- zz 'z ..'
 abbr -a -- cl clear
 abbr -a -- rm trash

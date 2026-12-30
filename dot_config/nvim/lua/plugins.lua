@@ -111,12 +111,14 @@ vim.pack.add({
     {src = "https://github.com/nvim-treesitter/nvim-treesitter"},
 })
 
-vim.api.nvim_create_autocmd("User", {
-  pattern = "PackUpdated",
-  callback = function()
-    require("nvim-treesitter.configs").setup {
-      ensure_installed = { "c", "cpp", "lua", "rust", "python" },
-      highlight = { enable = true },
-    }
+require("nvim-treesitter").setup({})
+
+-- Neovim 0.12 provides highlighting via vim.treesitter; enable it per filetype.
+-- nvim-treesitter provides the parsers/queries and experimental indentation.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "c", "cpp", "lua", "rust", "python", "markdown", "query" },
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end,
 })
